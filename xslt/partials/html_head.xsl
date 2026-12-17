@@ -32,5 +32,21 @@
         <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
         <link rel="preload" href="fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
         <link rel="stylesheet" href="css/style.css" type="text/css"/>
+        <!-- Matomo (wie schnitzler-briefe-static), Site-ID aus params.xsl -->
+        <script>
+            var _paq = window._paq = window._paq || [];
+            _paq.push(['trackPageView']);
+            _paq.push(['enableLinkTracking']);
+            (function () {
+                var u = "https://matomo.acdh.oeaw.ac.at/";
+                _paq.push(['setTrackerUrl', u + 'piwik.php']);
+                _paq.push(['setSiteId', '<xsl:value-of select="$matomo_id"/>']);
+                var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+                g.async = true;
+                g.src = u + 'piwik.js';
+                s.parentNode.insertBefore(g, s);
+            })();
+        </script>
+        <!-- End Matomo Code -->
     </xsl:template>
 </xsl:stylesheet>
