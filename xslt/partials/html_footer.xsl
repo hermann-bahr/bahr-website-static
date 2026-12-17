@@ -5,7 +5,7 @@
     exclude-result-prefixes="#all"
     version="2.0">
     <!-- Variante des Footers von schnitzler-briefe: drei Spalten (Kontakt, FWF, ACDH/GitHub),
-         darunter die Linkleiste (Impressum, Barrierefreiheit, Kontakt, Daten, GitHub) -->
+         darunter die Linkleiste (Impressum, Kontakt, Daten, GitHub) -->
     <xsl:template name="html_footer">
         <footer class="fuss">
             <div class="fuss-spalten">
@@ -58,10 +58,6 @@
             <div class="fuss-leiste">
                 <!-- ACDH-Impressum (imprint.xsl) statt „Impressum und Datenschutz“ der alten Website -->
                 <a href="imprint.html">Impressum</a>
-                <!-- übriges Footer-Menü der alten Website: Barrierefreiheit -->
-                <xsl:for-each select="doc('../../data/menu.xml')/menus/menu[@name = 'footer']/item[@id != 'impressum-und-datenschutz']">
-                    <a href="{@href}"><xsl:value-of select="label"/></a>
-                </xsl:for-each>
                 <!-- „Kontakt“ war ein Drupal-Formular ohne Datei, jetzt mailto -->
                 <a href="mailto:{$contact_email}">Kontakt</a>
                 <span class="fuss-rechts">
