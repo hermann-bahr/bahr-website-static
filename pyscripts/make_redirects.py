@@ -10,6 +10,7 @@ from html import escape
 from pathlib import Path
 
 MAPPING = Path("data/mapping.csv")
+EDITIONS = Path("data/editions")
 TARGET = Path("html")
 
 
@@ -19,6 +20,9 @@ def main():
         for row in csv.DictReader(f):
             alias = row["old_alias"].strip("/")
             if not alias:
+                continue
+            if not (EDITIONS / row["file"]).exists():
+                # Datei aus den Daten entfernt (z. B. barrierefreiheit.xml): keine Weiterleitung ins Leere
                 continue
             page = TARGET / alias / "index.html"
             if (TARGET / alias).with_suffix(".html").exists():

@@ -312,13 +312,11 @@ Forschung (11) · Bilder – also dieselbe Reihenfolge wie auf der alten Website
 
 ### 5.6 Footer `xslt/partials/html_footer.xsl`
 
-Links auf Impressum und Barrierefreiheit aus dem Footer-Menü erzeugen:
-
-```xml
-<xsl:for-each select="doc('../../data/menu.xml')/menus/menu[@name = 'footer']/item">
-    <a href="{@href}"><xsl:value-of select="label"/></a>
-</xsl:for-each>
-```
+Drei Spalten nach dem Vorbild von schnitzler-briefe (Kontakt, FWF-Förderung, ACDH und GitHub),
+darunter eine Linkleiste mit Impressum, Kontakt, Daten (TEI) und GitHub. Das Footer-Menü der alten
+Website (Impressum und Datenschutz, Barrierefreiheit) wird nicht mehr verwendet: Beide Seiten
+stammten von der Uni Wien; das Impressum ersetzt das ACDH-Impressum (Abschnitt 6), die Erklärung
+zur Barrierefreiheit ist aus den Daten entfernt.
 
 Der alte Footer-Punkt „Kontakt“ war ein Drupal-Formular (`/contact`) und hat keine Datei. Er wird
 durch eine `mailto:`-Adresse ersetzt.
@@ -358,7 +356,7 @@ Die Website verwendet das ACDH-Impressum (Redmine-Issue 29434). `fetch_data.sh` 
 
 Das alte Impressum der Drupal-Website (`impressum-und-datenschutz.xml`, mit Projektteam und
 Anschrift Uni Wien) wird weiter erzeugt, steht aber nicht mehr im Footer. Verweise darauf in den
-Daten (etwa in `barrierefreiheit.xml`) zeigen auf `imprint.html` (`bahr.xsl`).
+Daten zeigen auf `imprint.html` (`bahr.xsl`).
 
 ## 7. Optional
 
