@@ -16,6 +16,8 @@
         <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
         <link rel="manifest" href="img/site.webmanifest" />
         <meta name="theme-color" content="#f3f2f2" />
+        <!-- Google Search Console -->
+        <meta name="google-site-verification" content="dc888ZmCroA0_VKEB86Vss7wy4Jbkaro0j2QfM8GOak" />
         <title>
             <xsl:value-of select="$html_title"/>
             <xsl:if test="$html_title != $project_short_title"> – Hermann Bahr</xsl:if>
