@@ -1,6 +1,8 @@
 # project specific
 datahash.txt
 *.html
+# Google Search Console, muss ausgeliefert werden
+!html/google997f4c32ee07d7ad.html
 html/*.xml
 html/search-index.json
 html/beacon.txt

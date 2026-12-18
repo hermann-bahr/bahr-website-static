@@ -6,7 +6,8 @@
     <property name="target" value="./html"/>
     <property name="target_xml" value="./html/xml-view"/>
     <delete>
-        <fileset dir="${target}" includes="*.html"/>
+        <!-- Google-Verifizierung ist versioniert, nicht generiert -->
+        <fileset dir="${target}" includes="*.html" excludes="google997f4c32ee07d7ad.html"/>
     </delete>
     <!-- Menübaum der alten Website, wird von Navigation, Footer, Brotkrumen und divGen gelesen -->
     <xslt in="./xslt/make_menu.xsl" out="./data/menu.xml" style="./xslt/make_menu.xsl">
